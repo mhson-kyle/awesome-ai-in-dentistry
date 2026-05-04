@@ -7,6 +7,14 @@
 
 > A curated list of awesome resources for Artificial Intelligence in Dentistry research and applications.
 
+Browse the interactive version at [index.html](./index.html). The generated paper database is available as [JSON](./data/papers.json), [JavaScript](./data/papers.js), and [CSV](./data/papers.csv). Regenerate it with:
+
+```bash
+python3 tools/build_database.py
+```
+
+Site ownership, license text, and Google Analytics configuration live in [site.config.js](./site.config.js). Set `googleAnalyticsId` to your GA4 Measurement ID, for example `G-XXXXXXXXXX`, before publishing analytics.
+
 Welcome to the **Awesome AI in Dentistry** repository! This is a comprehensive collection of research papers, datasets, open-source tools, and resources focused on the application of Artificial Intelligence in dental research and clinical practice.
 
 There is much more to add, especially in areas like Reconstruction and emerging multimodal learning approaches. Contributions are very welcome!
@@ -29,6 +37,7 @@ There is much more to add, especially in areas like Reconstruction and emerging 
 - [Datasets & Benchmarks](#datasets--benchmarks)
 - [Open Source Tools](#open-source-tools)
 - [Standards & Guidelines](#standards--guidelines)
+- [Privacy & Analytics](#privacy--analytics)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -335,6 +344,16 @@ There is much more to add, especially in areas like Reconstruction and emerging 
 
 ---
 
+## Privacy & Analytics
+
+This website uses Google Analytics to understand general website usage and improve the project.
+
+Google Analytics may collect information such as page views, browser type, device type, referring pages, and approximate geographic region. This website does not intentionally send personally identifiable information to Google Analytics.
+
+Internal dashboard searches stay in the browser and are not sent as custom analytics events.
+
+---
+
 ## Contributing
 
 We welcome contributions to this repository! Please feel free to submit a pull request to add more resources.
@@ -360,6 +379,18 @@ We welcome contributions to this repository! Please feel free to submit a pull r
 ## 🙏 Acknowledgments
 
 Thanks to all contributors and researchers in the AI Dentistry community who have made this collection possible.
+
+---
+
+## License
+
+Website source code: MIT License.
+
+Curated resource content: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Linked third-party resources: governed by their original licenses.
+
+See [LICENSE.md](./LICENSE.md) for details.
 
 ---
 

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI in Dentistry Research Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-block">
+        <img src="thumbnail.png" alt="" class="brand-mark" />
+        <div>
+          <p class="eyebrow">Awesome AI in Dentistry</p>
+          <h1>Research Index</h1>
+          <p class="dek">A browsable catalogue of papers, datasets, standards, and code references.</p>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Dashboard actions">
+        <a class="icon-link" href="#siteInfo" title="Site information" aria-label="Site information">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Info</span>
+        </a>
+        <a class="icon-link" href="readme.md" title="Open source list" aria-label="Open source list">
+          <span aria-hidden="true">↗</span>
+          <span>Source</span>
+        </a>
+        <a class="icon-link" href="data/papers.csv" title="Download CSV" aria-label="Download CSV">
+          <span aria-hidden="true">↓</span>
+          <span>CSV</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="summary-grid" aria-label="Database summary">
+        <article class="metric">
+          <span class="metric-label">Papers</span>
+          <strong id="metricPapers">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Datasets</span>
+          <strong id="metricDatasets">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Code Links</span>
+          <strong id="metricCode">0</strong>
+        </article>
+        <article class="metric">
+          <span class="metric-label">Coverage</span>
+          <strong id="metricYears">0</strong>
+        </article>
+      </section>
+
+      <section class="workbench" aria-label="Paper explorer">
+        <aside class="filters" aria-label="Filters">
+          <div class="filter-group">
+            <label for="searchInput">Search</label>
+            <input id="searchInput" type="search" placeholder="title, venue, method, modality" autocomplete="off" />
+          </div>
+
+          <div class="filter-group">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="subcategorySelect">Subcategory</label>
+            <select id="subcategorySelect"></select>
+          </div>
+
+          <div class="filter-group two-col">
+            <div>
+              <label for="yearMin">From</label>
+              <select id="yearMin"></select>
+            </div>
+            <div>
+              <label for="yearMax">To</label>
+              <select id="yearMax"></select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="typeSelect">Type</label>
+            <select id="typeSelect"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="methodSelect">Method</label>
+            <select id="methodSelect"></select>
+          </div>
+
+          <div class="filter-group">
+            <label for="modalitySelect">Modality</label>
+            <select id="modalitySelect"></select>
+          </div>
+
+          <label class="toggle-row" for="codeOnly">
+            <input id="codeOnly" type="checkbox" />
+            <span>Has code</span>
+          </label>
+
+          <div class="button-row">
+            <button class="ghost-button" id="resetButton" type="button" title="Reset filters">
+              <span aria-hidden="true">↺</span>
+              <span>Reset</span>
+            </button>
+            <button class="ghost-button" id="copyButton" type="button" title="Copy visible records as JSON">
+              <span aria-hidden="true">⧉</span>
+              <span>Copy JSON</span>
+            </button>
+          </div>
+        </aside>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="panel-toolbar">
+            <div>
+              <p class="eyebrow">Filtered Set</p>
+              <h2><span id="resultCount">0</span> records</h2>
+            </div>
+            <div class="sort-control">
+              <label for="sortSelect">Sort</label>
+              <select id="sortSelect">
+                <option value="year-desc">Newest</option>
+                <option value="year-asc">Oldest</option>
+                <option value="title-asc">Title A-Z</option>
+                <option value="category-asc">Category</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chart-grid">
+            <article class="chart-block">
+              <div class="chart-heading">
+                <h3>By Year</h3>
+                <span id="yearRangeLabel"></span>
+              </div>
+              <div id="yearChart" class="bar-chart" aria-label="Records by year"></div>
+            </article>
+            <article class="chart-block">
+              <div class="chart-heading">
+                <h3>By Category</h3>
+                <span id="categoryCountLabel"></span>
+              </div>
+              <div id="categoryChart" class="rank-chart" aria-label="Records by category"></div>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <colgroup>
+                <col class="year-col" />
+                <col class="title-col" />
+                <col class="category-col" />
+                <col class="publication-col" />
+                <col class="links-col" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th scope="col">Year</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Publication</th>
+                  <th scope="col">Links</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="siteInfo">
+      <section class="footer-section">
+        <p class="eyebrow">Ownership</p>
+        <p>
+          This website is maintained by
+          <a id="ownerLink" href="https://github.com/mhson-kyle/awesome-ai-in-dentistry" target="_blank" rel="noreferrer">
+            mhson-kyle and Awesome AI in Dentistry contributors</a>.
+        </p>
+      </section>
+      <section class="footer-section">
+        <p class="eyebrow">License</p>
+        <p id="licenseText">Website source code: MIT License; curated resource content: CC BY 4.0.</p>
+        <p class="small-note" id="licenseNote">
+          Linked third-party papers, code, datasets, and standards are governed by their original licenses.
+        </p>
+      </section>
+      <section class="footer-section">
+        <p class="eyebrow">Privacy</p>
+        <p>
+          This website uses Google Analytics to understand general usage and improve the project.
+          Internal dashboard searches stay in the browser and are not sent as custom analytics events.
+        </p>
+      </section>
+    </footer>
+
+    <template id="resultRowTemplate">
+      <tr>
+        <td class="year-cell"></td>
+        <td>
+          <a class="paper-title" target="_blank" rel="noreferrer"></a>
+          <div class="tag-row"></div>
+        </td>
+        <td class="category-cell"></td>
+        <td class="publication-cell"></td>
+        <td class="links-cell"><div class="links-list"></div></td>
+      </tr>
+    </template>
+
+    <script src="site.config.js"></script>
+    <script src="data/papers.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
