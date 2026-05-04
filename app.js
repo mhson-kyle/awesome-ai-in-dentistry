@@ -46,6 +46,7 @@
     resultsBody: document.getElementById("resultsBody"),
     rowTemplate: document.getElementById("resultRowTemplate"),
     ownerLink: document.getElementById("ownerLink"),
+    profileLink: document.getElementById("profileLink"),
     licenseText: document.getElementById("licenseText"),
     licenseNote: document.getElementById("licenseNote"),
     analyticsStatus: document.getElementById("analyticsStatus"),
@@ -289,6 +290,10 @@
     if (elements.ownerLink) {
       elements.ownerLink.textContent = site.ownerName || "Awesome AI in Dentistry contributors";
       elements.ownerLink.href = site.ownerUrl || "readme.md";
+    }
+    if (elements.profileLink) {
+      elements.profileLink.textContent = site.profileName || "mhson-kyle";
+      elements.profileLink.href = site.profileUrl || "https://github.com/mhson-kyle";
     }
     if (elements.licenseText) {
       if (site.licenseUrl) {
