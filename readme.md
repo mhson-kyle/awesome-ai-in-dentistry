@@ -7,6 +7,8 @@
 
 > A curated list of awesome resources for Artificial Intelligence in Dentistry research and applications.
 
+**Website:** The interactive research index is available at <https://mhson-kyle.github.io/awesome-ai-in-dentistry/>. The list of works will be updated shortly.
+
 Welcome to the **Awesome AI in Dentistry** repository! This is a comprehensive collection of research papers, datasets, open-source tools, and resources focused on the application of Artificial Intelligence in dental research and clinical practice.
 
 There is much more to add, especially in areas like Reconstruction and emerging multimodal learning approaches. Contributions are very welcome!
