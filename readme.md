@@ -55,6 +55,7 @@ There is much more to add, especially in areas like Reconstruction and emerging 
 
 | Year | Title | Publication | Links |
 |-----:|:------|:------------|:------|
+| 2026 | Artificial intelligence applications in automated dental report generation - a scoping review | Frontiers in Oral Health | [Paper](https://doi.org/10.3389/froh.2026.1817718) |
 | 2025 | Deep Learning Applications in Dental Image-Based Diagnostics: A Systematic Review | Healthcare | [Paper](https://www.mdpi.com/2227-9032/13/12/1466) |
 | 2025 | Integration of Artificial Intelligence in Dentistry: A Systematic Review of Educational and Clinical Implications | Cureus | [Paper](https://doi.org/10.7759/cureus.79350) |
 | 2025 | Machine learning in dentistry: a scoping review | PLOS Digital Health | [Paper](https://doi.org/10.1371/journal.pdig.0000940) | 
